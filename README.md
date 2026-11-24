@@ -3,10 +3,12 @@
 CI/CD templates for [LÖVE](https://love2d.org) (Love2D/Lua) game
 projects, in the same spirit as [tic80-tools](../tic80-tools).
 
-- `example-makefile.make` — project Makefile: local dev targets
-  (`build`, `love`, `web`, `export`, `binaries`, `watch`, `clean`).
-- `example-woodpecker.yaml` — a one-line marker (`platform: love`): the
-  full pipeline (version → export → binaries → upload → publish) is served by the update server's Woodpecker
+- `example-makefile.make` — project Makefile: the shared targets
+  (`build`, `run`, `check`, `web`, `clean`, see below) plus `love`, `export`,
+  `binaries` (`binary-win-x64`, `binary-mac-universal`, `binary-linux-x64`)
+  and `watch`.
+- `.woodpecker.yaml` (written by New Game, not kept here) — a one-line
+  marker (`platform: love`): the full pipeline (version → export → binaries → upload → publish) is served by the update server's Woodpecker
   configuration extension — preview it with
   `curl "https://teletypegames.org/build/config?platform=love"`.
 - `example-tasks.json` — VS Code `.vscode/tasks.json`: `build` (the default
@@ -33,11 +35,18 @@ The container editor gets its extensions from `example-devcontainer.json`: the W
 For an existing game repo, *WarpEngine: Add Dev Container* adds it and merges
 the tasks, keeping yours.
 
+## Makefile contract
+
+The Makefile has the targets every WarpEngine template shares: `build`, `run`, `check` (the CI's check step runs it in the builder image),
+`clean`, `web` (love.js in `dist/web`, which Play plays). `warp-engine check makefile` of the
+[WarpEngine CLI](https://wiki.teletypegames.org/godoc/warp-engine-cli/latest/cmd/warp-engine/)
+checks a project against it. `check` is `luac -p` on every `.lua` file.
+
 ## Usage in a game repo
 
 1. Copy `example-makefile.make` to `Makefile` and set `PROJECT`
    (the package is built as `dist/$(PROJECT).love`).
-2. Copy `example-woodpecker.yaml` to `.woodpecker.yaml` (a one-line marker — the
+2. Create `.woodpecker.yaml` with the line `platform: love` (a one-line marker — the
    pipeline itself is served by the update server; add `name:` when the
    software name differs from the repo name) and add the
    `application_token` secret in Woodpecker (an ApplicationToken with

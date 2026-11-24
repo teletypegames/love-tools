@@ -28,6 +28,9 @@ build:
 run: build
 	love .
 
+check:
+	luac -p $$(find . -name '*.lua' -not -path './$(DIST_DIR)/*' -not -path './.git/*')
+
 love:
 	@mkdir -p $(DIST_DIR)
 	@echo "==> Building .love package"
@@ -93,9 +96,9 @@ binaries:
 	@if [ -z "$(VERSION)" ]; then \
 		echo "ERROR: VERSION not set!"; exit 1; \
 	fi
-	@$(MAKE) binary-win binary-mac binary-linux VERSION=$(VERSION)
+	@$(MAKE) binary-win-x64 binary-mac-universal binary-linux-x64 VERSION=$(VERSION)
 
-binary-win: love
+binary-win-x64: love
 	@echo "==> Fusing windows binary"
 	@$(call f_fetch_love,love-$(LOVE_VERSION)-win64.zip)
 	@set -e; \
@@ -111,7 +114,7 @@ binary-win: love
 	rm -rf "$$PKG_DIR" $(DIST_DIR)/win64; \
 	echo "==> $$PKG_DIR.zip kesz"
 
-binary-mac: love
+binary-mac-universal: love
 	@echo "==> Fusing macOS app bundle"
 	@$(call f_fetch_love,love-$(LOVE_VERSION)-macos.zip)
 	@set -e; \
@@ -131,7 +134,7 @@ binary-mac: love
 # Az AppImage runtime glibc-dinamikus, alpine (musl) alatt nem futtatható,
 # ezért nem a runtime-ot futtatjuk: az offsetet readelf-ből számoljuk
 # (shoff + shentsize*shnum), a squashfs-t unsquashfs -o bontja ki.
-binary-linux: love
+binary-linux-x64: love
 	@echo "==> Fusing linux AppImage"
 	@$(call f_fetch_love,love-$(LOVE_VERSION)-x86_64.AppImage)
 	@set -e; \
@@ -170,4 +173,4 @@ watch:
 clean:
 	rm -rf $(BIN_DIR) $(DIST_DIR)
 
-.PHONY: run all build love web export binaries binary-win binary-mac binary-linux watch clean
+.PHONY: all build run check love web export binaries binary-win-x64 binary-mac-universal binary-linux-x64 watch clean
