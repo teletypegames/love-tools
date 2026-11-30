@@ -15,6 +15,7 @@ projects, in the same spirit as [tic80-tools](../tic80-tools).
   build task, a syntax check), `love package` and `web` as `warpengine` tasks,
   and `run (LÖVE)` (`make run`, a local `love`).
 - `hello/main.lua` — a minimal Hello World game (copied as `main.lua`).
+- `example-claude.md` → `CLAUDE.md` and `example-assets-readme.md` → `assets_src/README.md`: a new game's graphics are `.aseprite` sources in `assets_src/` that WarpEngine Paint exports (`warpengine-paint`, the ttg plugin's `we-game-graphics` skill); never hand-written graphics data
 - `warp-template.json` — what the WarpEngine Toolbox's *New Game*
   copies from this repo ("Start from the template only"): the
   Makefile, the VS Code tasks and the Hello World. The toolbox writes
