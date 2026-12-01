@@ -19,7 +19,7 @@ projects, in the same spirit as [tic80-tools](../tic80-tools).
 - `warp-template.json` — what the WarpEngine Toolbox's *New Game*
   copies from this repo ("Start from the template only"): the
   Makefile, the VS Code tasks and the Hello World. The toolbox writes
-  `.woodpecker.yaml`, `metadata.json`, `README.md` and `.gitignore`
+  `.woodpecker.yaml`, `we.metadata.json`, `README.md` and `.gitignore`
   itself, so the new project builds and shows "Hello World" as is.
 
 ## Dev container
@@ -55,7 +55,7 @@ checks a project against it. `check` is `luac -p` on every `.lua` file.
 3. Copy `example-tasks.json` to `.vscode/tasks.json`.
 
 The served pipeline uploads `$(PROJECT)-$(VERSION).love.zip`,
-`$(PROJECT)-$(VERSION).html.zip`, the versioned `metadata.json` and
+`$(PROJECT)-$(VERSION).html.zip`, the versioned `.metadata.json` and
 the fused binary zips (`-win-x64.zip`, `-mac-universal.zip`,
 `-linux-x64.zip`) via `/build/upload`, then triggers `/build/publish`
 with `platform=love`. The API's `BinaryAttachment` concern picks up

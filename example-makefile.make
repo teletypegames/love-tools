@@ -41,6 +41,7 @@ love:
 		--exclude "Makefile" \
 		--exclude ".version" \
 		--exclude "metadata.json" \
+		--exclude "we.metadata.json" \
 		--exclude "*.zip"
 
 web: love
